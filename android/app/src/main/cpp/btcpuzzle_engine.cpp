@@ -1255,11 +1255,11 @@ inline void sha256_4x_neon(const uint32_t w9_lanes[4][9], uint32_t outDigest_lan
   uint32x4_t d0 = vaddq_u32(vdupq_n_u32(0x6a09e667u), a);
   uint32x4_t d1 = vaddq_u32(vdupq_n_u32(0xbb67ae85u), b);
   uint32x4_t d2 = vaddq_u32(vdupq_n_u32(0x3c6ef372u), c);
-  uint32x4_t d3 = vaddq_n_u32(vdupq_n_u32(0xa54ff53au), d);
-  uint32x4_t d4 = vaddq_n_u32(vdupq_n_u32(0x510e527fu), e);
-  uint32x4_t d5 = vaddq_n_u32(vdupq_n_u32(0x9b05688cu), f);
-  uint32x4_t d6 = vaddq_n_u32(vdupq_n_u32(0x1f83d9abu), g);
-  uint32x4_t d7 = vaddq_n_u32(vdupq_n_u32(0x5be0cd19u), h);
+  uint32x4_t d3 = vaddq_u32(vdupq_n_u32(0xa54ff53au), d);
+  uint32x4_t d4 = vaddq_u32(vdupq_n_u32(0x510e527fu), e);
+  uint32x4_t d5 = vaddq_u32(vdupq_n_u32(0x9b05688cu), f);
+  uint32x4_t d6 = vaddq_u32(vdupq_n_u32(0x1f83d9abu), g);
+  uint32x4_t d7 = vaddq_u32(vdupq_n_u32(0x5be0cd19u), h);
 
   uint32_t s[8][4];
   vst1q_u32(s[0], d0); vst1q_u32(s[1], d1); vst1q_u32(s[2], d2); vst1q_u32(s[3], d3);
@@ -2277,7 +2277,7 @@ bool NativeScanRunner::start(
     WorkerRuntimeState* ws = impl_->workerStates[idx];
     const int workerSlot = static_cast<int>(idx);
 
-    impl_->threads.emplace_back([=, this]() {
+    impl_->threads.emplace_back([=]() {
       boostThreadPriority();
       FusedBatchCursor cursor;
       HashBatchQueue hashQ(t0, t1, t2, t3, t4, useArmCrypto);
