@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.aistudio/
+.playwright-cli/
+.gradle/
+android/app/build/
+android/.gradle/
+local.properties
+.DS_Store
+*.log
+.env*
+!.env.example
